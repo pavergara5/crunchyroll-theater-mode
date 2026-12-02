@@ -1,4 +1,4 @@
-Crunchyroll Theater Mode v2.2
+Crunchyroll Theater Mode v2.3
 
 Changes:
 - HTML/BODY height is only the video height.\n- Video wrapper is aligned to the top-left of the viewport.
