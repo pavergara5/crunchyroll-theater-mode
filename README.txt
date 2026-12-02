@@ -1,0 +1,1 @@
+Updated styles.css version that attempts to keep the page height limited to the player area.

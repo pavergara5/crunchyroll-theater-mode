@@ -1,1 +1,10 @@
-body{width:220px;background:#111;color:#fff;font-family:Arial;padding:12px}
+body{
+  width:240px;
+  background:#111;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  padding:14px;
+}
+h3{margin:0 0 12px;text-align:center;font-size:16px}
+label{display:flex;align-items:center;gap:8px}
+input{accent-color:#f47521}
