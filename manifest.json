@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Crunchyroll Theater Mode",
-  "version": "2.3",
+  "version": "2.6",
   "description": "Adds a true theater mode to Crunchyroll.",
   "permissions": [
     "storage",

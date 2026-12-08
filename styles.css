@@ -1,25 +1,102 @@
-/* Crunchyroll Theater Mode v2.3
-   Anchor the player to the browser viewport, not its original page layout.
+/* Crunchyroll Theater Mode v2.6
+   Conservative layout: preserve Crunchyroll's app DOM and only pin the
+   known player wrapper to the browser viewport.
 */
 
 html:has(body.cr-theater-mode),
 body.cr-theater-mode {
-    background: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100% !important;
     overflow: hidden !important;
+    background: #000 !important;
+}
+
+/* Hide only known site chrome. Do not hide generic content wrappers. */
+body.cr-theater-mode [class^="app-layout__header"],
+body.cr-theater-mode [class*=" app-layout__header"],
+body.cr-theater-mode [class^="app-layout__footer"],
+body.cr-theater-mode [class*=" app-layout__footer"],
+body.cr-theater-mode .banner-wrapper {
+    display: none !important;
+}
+
+/* Keep the app layout in the normal DOM flow; remove only outer spacing. */
+body.cr-theater-mode [class^="app-layout--"],
+body.cr-theater-mode [class*=" app-layout--"],
+body.cr-theater-mode [class^="app-layout__content"],
+body.cr-theater-mode [class*=" app-layout__content"] {
     margin: 0 !important;
     padding: 0 !important;
 }
 
-/* Hide site chrome and surrounding page sections. */
-body.cr-theater-mode [class^="app-layout__header"],
-body.cr-theater-mode [class^="app-layout__footer"],
-body.cr-theater-mode .banner-wrapper,
-body.cr-theater-mode [class^="content-wrapper"] {
+/* The player wrapper becomes a full-window stage. */
+body.cr-theater-mode .video-player-wrapper {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #000 !important;
+    z-index: 2147483647 !important;
+}
+
+/* Crunchyroll inserts a spacer to reserve the normal 16:9 page layout.
+   In theater mode that spacer must not consume layout space. */
+body.cr-theater-mode .video-player-wrapper > .video-player-spacer {
     display: none !important;
 }
 
-/* Remove layout spacing that could affect the page behind the player. */
-body.cr-theater-mode,
+/* Give the real player mount an explicit viewport-sized containing block.
+   The previous version enlarged only the outer wrapper, leaving this mount
+   at 0x0 and causing Bitmovin's video and controls to collapse. */
+body.cr-theater-mode .video-player-wrapper > #player-container {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+}
+
+body.cr-theater-mode #player-container > .bitmovinplayer-container {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+}
+
+/* Let Bitmovin size its media surface within the now-sized player mount. */
+body.cr-theater-mode #player-container video {
+    display: block !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background: #000 !important;
+}
+
+/* Prevent page sections from adding spacing around the player. */
 body.cr-theater-mode main,
 body.cr-theater-mode section,
 body.cr-theater-mode article {
@@ -27,21 +104,6 @@ body.cr-theater-mode article {
     padding: 0 !important;
 }
 
-/* Pin the player to the top-left of the browser's content viewport.
-   Fixed positioning is relative to the viewport, not the monitor/screen. */
-body.cr-theater-mode .video-player-wrapper {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100vw !important;
-    max-width: 100vw !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    z-index: 2147483647 !important;
-}
-
-/* Auto-hide cursor. */
 body.cr-hide-cursor {
     cursor: none !important;
 }
